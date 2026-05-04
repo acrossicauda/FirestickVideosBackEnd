@@ -1,0 +1,238 @@
+### Create category
+POST http://localhost:9090/api/categories
+Content-Type: application/json
+
+{
+    "slug": "anime",
+    "name": "Anime"
+}
+
+### Create title
+POST http://localhost:9090/api/titles
+Content-Type: application/json
+
+{
+    "name": "Beck: Mongolian Chop Squad",
+    "description": "Beck: Mongolian Chop Squad é uma série de anime adaptada do mangá de mesmo nome, criado por Harold Sakuishi . A série possui 26 episódios.",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0TWvXN7MwhWL4C69QqP3qLsffg4wEQ88toredrxMTpXzQw3pF38dzdVaffavZXJx3nFOS69bpLYvG8g6pZ10RIGtMHJkeaYTOiKY2gyeVwi69NSU&s=10&ec=121643244",
+    "hero": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0TWvXN7MwhWL4C69QqP3qLsffg4wEQ88toredrxMTpXzQw3pF38dzdVaffavZXJx3nFOS69bpLYvG8g6pZ10RIGtMHJkeaYTOiKY2gyeVwi69NSU&s=10&ec=121643244",
+    "release_date": "2004-10-07",
+    "active": true,
+    "type": "anime",
+    "categories": ["anime"]
+}
+
+### Create all episodes (bulk)
+POST http://localhost:9090/api/videos/bulk
+Content-Type: application/json
+
+[
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "The View at 14",
+        "episode_number": 1,
+        "duration": 1463,
+        "description": "Koyuki Tanaka está num beco sem saída. Aos quatorze anos, já perdeu a paixão pela vida. Mas um encontro fortuito com um jovem músico chamado Ryusuke está prestes a abrir um novo caminho à sua frente.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/1.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Live House",
+        "episode_number": 2,
+        "duration": 1463,
+        "description": "Ao aceitar o convite de Ryusuke para assistir a um show da sua banda, Koyuki embarca, sem querer, numa jornada de autodescoberta. Mas o que Koyuki encontra o perturba e o intriga, à medida que o jovem desvenda os melhores e os piores aspectos da natureza humana.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/2.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Moon on the Water",
+        "episode_number": 3,
+        "duration": 1463,
+        "description": "Koyuki passa um tempo com Ryusuke e descobre mais sobre música, além de conhecer sua irmã, Maho, que mais tarde leva Koyuki para ver Beck, o cachorro de seu irmão.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/3.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Strum the Guitar",
+        "episode_number": 4,
+        "duration": 1463,
+        "description": "Enquanto Koyuki dá seus primeiros passos hesitantes para aprender a tocar guitarra, Maho sugere que ele seria o vocalista perfeito para a nova banda de Ryusuke. Mas um acidente ameaça destruir para sempre a amizade de Ryusuke e Koyuki.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/4.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Beck",
+        "episode_number": 5,
+        "duration": 1463,
+        "description": "O treinamento de guitarra de Koyuki está progredindo lenta, mas seguramente, até que Saitou decide acelerar as coisas inscrevendo-o para tocar no festival anual de verão. Ryusuke e Chiba juntam suas ideias para criar um nome para sua nova banda.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/5.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Hyodo e o Jaguar",
+        "episode_number": 6,
+        "duration": 1463,
+        "description": "Depois de curtirem um mergulho juntas, Maho dá a Koyuki uma palheta especial. Taira e as outras têm seu primeiro ensaio juntas para começar a banda com o pé direito.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/6.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Lucille",
+        "episode_number": 7,
+        "duration": 1463,
+        "description": "Koyuki tenta memorizar as escalas na casa de Saitou. Na casa de Saitou, Koyuki conta a Maho por que começou a trabalhar para o velho. Isso marca a primeira aparição da guitarra de Ryusuke, Lucille.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/7.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Transmissão na Escola",
+        "episode_number": 8,
+        "duration": 1463,
+        "description": "Koyuki visita uma loja de instrumentos musicais e pratica um pouco mais. O ano letivo termina. Momoko encontra Koyuki por acaso entrando na loja de Saitou e decide acompanhá-lo.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/8.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "The Night Before LIVE",
+        "episode_number": 9,
+        "duration": 1463,
+        "description": "Koyuki e Saku se tornam amigas. Koyuki é indicada para as provas de natação mais difíceis da competição escolar e recebe o apoio de Maho. Koyuki leva Saku para assistir ao show de Beck.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/9.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "FACE",
+        "episode_number": 10,
+        "duration": 1463,
+        "description": "Após o show, Koyuki fica triste por não ter tocado guitarra direito. No ensaio, Koyuki quer cantar a nova música da banda. Todos ficam impressionados com sua habilidade vocal e até Taira finalmente se convence de que Koyuki deveria fazer parte do Beck.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/10.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Férias de Verão",
+        "episode_number": 11,
+        "duration": 1463,
+        "description": "A banda tenta arrecadar dinheiro e Chiba descobre que a banda Dying Breed virá ao Japão. Momoko pede à banda que participe do festival escolar. Maho e Koyuki dão seu primeiro beijo.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/11.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Secret Live",
+        "episode_number": 12,
+        "duration": 1463,
+        "description": "A banda Dying Breed se apresenta ao vivo no Japão, com Koyuki participando inesperadamente como vocalista convidado. Enquanto isso, Ryusuke descobre que alguém próximo a ele faleceu.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/12.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Ciel Bleu",
+        "episode_number": 13,
+        "duration": 1463,
+        "description": "Ryusuke está perturbado com a morte de Erica Blige. Na escola, Saku e Koyuki formam uma banda para o festival cultural chamada Ciel Bleu. Hyodo tenta sabotar o ensaio do Ciel Bleu.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/13.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Sonho",
+        "episode_number": 14,
+        "duration": 1463,
+        "description": "Mitty traz o design da capa para o logotipo da banda Beck. Durante o ensaio, há certa tensão entre os membros da banda. Koyuki perde a consciência durante a noite e sonha com uma visão estrelada de seu primeiro show.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/14.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Volta às Aulas",
+        "episode_number": 15,
+        "duration": 1463,
+        "description": "Koyuki vai para uma nova escola e descobre que Saku e Chiba também estudam lá. Koyuki vai a uma loja de guitarras com Ryusuke para comprar uma Telecaster, mas não tem dinheiro suficiente.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/15.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Índias",
+        "episode_number": 16,
+        "duration": 1463,
+        "description": "Beck se apresenta e é ouvido por Frank Albin, um agente musical de Chicago, o que pode abrir portas para o sucesso. Koyuki continua trabalhando duro para juntar dinheiro para comprar a Telecaster.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/16.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Três Dias",
+        "episode_number": 17,
+        "duration": 1463,
+        "description": "Ryusuke quer lançar o álbum do Beck nos Estados Unidos. Koyuki finalmente compra a Telecaster. Ryusuke fica sabendo que o álbum do Beck já está vendendo bem nos Estados Unidos.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/17.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Leon Sykes",
+        "episode_number": 18,
+        "duration": 1463,
+        "description": "Beck é autorizado a se apresentar no show noturno do Marquee. Maho se encontra com executivos da gravadora. Leon Sykes chega a Tóquio e encurrala Ryusuke em sua própria casa.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/18.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Blues",
+        "episode_number": 19,
+        "duration": 1463,
+        "description": "Ryusuke é sequestrado por Sykes e levado para conhecer o músico de blues John Lee Davis. Ryusuke faz uma jam session que impressiona seu ídolo. Quatro dias após o sequestro, Ryusuke é devolvido gravemente ferido, mas vivo.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/19.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Greatful Sound",
+        "episode_number": 20,
+        "duration": 1463,
+        "description": "A banda conversa com Kazuo sobre o Greatful Sound. Ryusuke explica um sonho que teve, o mesmo que Koyuki teve alguns dias antes, no qual estrelas do rock mortas apareciam recolhendo lixo.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/20.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Escrever Música",
+        "episode_number": 21,
+        "duration": 1463,
+        "description": "Ryusuke quer gravar um novo CD e propõe que a banda escreva novas músicas. Koyuki começa a dedilhar uma melodia improvisada em seu violão, tão bonita que dá a Ryusuke o impulso para levar Beck ao Greatful Sound.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/21.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Festival da Véspera da Apresentação",
+        "episode_number": 22,
+        "duration": 1463,
+        "description": "A banda tenta aprimorar a nova música e Koyuki tenta escrever a letra. Ryusuke reescreve a música em inglês. A banda parte para o Greatful Sound, onde se apresentará no menor dos três palcos.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/22.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Festival",
+        "episode_number": 23,
+        "duration": 1463,
+        "description": "O festival Greatful Sound está acontecendo. Koyuki decide subir ao palco apenas com um violão e começa a tocar um cover de 'I've Got a Feeling' dos Beatles, fazendo a multidão se balançar.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/23.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Terceiro Estágio",
+        "episode_number": 24,
+        "duration": 1463,
+        "description": "Após a banda aparentemente se desfazer, ela se reúne a tempo de tocar com toda a energia para a crescente multidão. Ryuusuke retorna com Lucille e Chiba corre de volta para o terceiro palco.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/24.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "Slip Out",
+        "episode_number": 25,
+        "duration": 1463,
+        "description": "Ao final do show do Beck, a ficha de que aquela era a última apresentação da banda finalmente cai. Koyuki e Maho percebem o amor que sentem um pelo outro. Sykes oferece produzir um álbum solo para Koyuki, mas ele recusa.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/25.mp4"
+    },
+    {
+        "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+        "name": "América",
+        "episode_number": 26,
+        "duration": 1463,
+        "description": "Koyuki planeja reviver o Beck e parte em busca de reunir a banda. A banda recebe um convite para uma turnê nos Estados Unidos e acaba reencontrando Ryusuke em Seattle. Leon Sykes também é preso.",
+        "video_url": "https://nsrv.classotaku.app/file/classgg/2372/26.mp4"
+    }
+]

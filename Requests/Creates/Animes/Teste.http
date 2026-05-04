@@ -1,0 +1,46 @@
+### Create category
+POST http://localhost:9090/api/categories
+Content-Type: application/json
+
+{
+    "slug": "teste",
+    "name": "Teste"
+}
+
+### Create title
+POST http://localhost:9090/api/titles
+Content-Type: application/json
+
+{
+    "name": "Videos de teste",
+    "description": "Adicionando videos para teste.",
+    "cover": "https://www.planura.mg.leg.br/imagens/teste.jpg",
+    "hero": "https://www.planura.mg.leg.br/imagens/teste.jpg",
+    "release_date": "2026-05-03",
+    "active": true,
+    "type": "teste",
+    "categories": ["teste"]
+}
+
+### Create all episodes (bulk)
+POST http://localhost:9090/api/videos/bulk
+Content-Type: application/json
+
+[
+    {
+        "title_id": "fa8560d9-a65e-4d51-b26f-04c32414ce5a",
+        "name": "Video teste 1",
+        "episode_number": 1,
+        "duration": 1000,
+        "description": "Video aleatório de teste 1.",
+        "video_url": "https://www.youtube.com/watch?v=hmKIdvlqqWw"
+    },
+    {
+        "title_id": "fa8560d9-a65e-4d51-b26f-04c32414ce5a",
+        "name": "Video teste 2",
+        "episode_number": 2,
+        "duration": 1000,
+        "description": "Video aleatório de teste 1.",
+        "video_url": "https://www.youtube.com/watch?v=OrUcM94ltRE"
+    }
+]

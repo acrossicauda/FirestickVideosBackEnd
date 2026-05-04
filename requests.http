@@ -1,0 +1,240 @@
+### Health
+GET http://localhost:9090/api/health
+
+###
+### CATEGORIES
+###
+
+### List categories
+GET http://localhost:9090/api/categories
+
+### List titles by category
+GET http://localhost:9090/api/categories/destaques/titles
+
+### List titles by category - Ação
+GET http://localhost:9090/api/categories/acao/titles
+
+### List titles by category - Fantasia
+GET http://localhost:9090/api/categories/fantasia/titles
+
+### List titles by category - Ficção Científica
+GET http://localhost:9090/api/categories/ficcao/titles
+
+### List titles by category - Aventura
+GET http://localhost:9090/api/categories/aventura/titles
+
+### List titles by category - Slice of Life
+GET http://localhost:9090/api/categories/slice-of-life/titles
+
+### List titles by category - Comédia
+GET http://localhost:9090/api/categories/comedia/titles
+
+### Create category
+POST http://localhost:9090/api/categories
+Content-Type: application/json
+
+{
+  "slug": "drama",
+  "name": "Drama"
+}
+
+### Update category
+PUT http://localhost:9090/api/categories/drama
+Content-Type: application/json
+
+{
+  "name": "Drama & Suspense"
+}
+
+### Delete category
+DELETE http://localhost:9090/api/categories/drama
+
+###
+### TITLES
+###
+
+### List all titles
+GET http://localhost:9090/api/titles
+
+### Get title - Shadow Blade
+GET http://localhost:9090/api/titles/shadow-blade
+
+### Get title - Neon Tokyo 2099
+GET http://localhost:9090/api/titles/neon-tokyo-2099
+
+### Get title - Arcane Academy
+GET http://localhost:9090/api/titles/arcane-academy
+
+### Get title - Iron Titans
+GET http://localhost:9090/api/titles/iron-titans
+
+### Get title - Ramen Days
+GET http://localhost:9090/api/titles/ramen-days
+
+### Get title - Stellar Drift
+GET http://localhost:9090/api/titles/stellar-drift
+
+### Create title
+POST http://localhost:9090/api/titles
+Content-Type: application/json
+
+{
+  "id": "new-title",
+  "name": "New Title",
+  "description": "Description of the new title.",
+  "cover": "new-title",
+  "hero": "new-title",
+  "release_date": "2026-05-01",
+  "active": true,
+  "type": "series",
+  "categories": ["acao", "aventura"]
+}
+
+### Update title
+PUT http://localhost:9090/api/titles/new-title
+Content-Type: application/json
+
+{
+  "name": "Updated Title",
+  "active": false
+}
+
+### Delete title
+DELETE http://localhost:9090/api/titles/new-title
+
+###
+### VIDEOS
+###
+
+### List videos - Shadow Blade
+GET http://localhost:9090/api/titles/shadow-blade/videos
+
+### List videos - Neon Tokyo 2099
+GET http://localhost:9090/api/titles/neon-tokyo-2099/videos
+
+### List videos - Arcane Academy
+GET http://localhost:9090/api/titles/arcane-academy/videos
+
+### List videos - Iron Titans
+GET http://localhost:9090/api/titles/iron-titans/videos
+
+### List videos - Ramen Days
+GET http://localhost:9090/api/titles/ramen-days/videos
+
+### List videos - Stellar Drift
+GET http://localhost:9090/api/titles/stellar-drift/videos
+
+### Get video
+GET http://localhost:9090/api/videos/sb-1
+
+### Get video - sb-2
+GET http://localhost:9090/api/videos/sb-2
+
+### Get video - sb-3
+GET http://localhost:9090/api/videos/sb-3
+
+### Get video - sb-4
+GET http://localhost:9090/api/videos/sb-4
+
+### Get video - nt-1
+GET http://localhost:9090/api/videos/nt-1
+
+### Get video - nt-2
+GET http://localhost:9090/api/videos/nt-2
+
+### Get video - nt-3
+GET http://localhost:9090/api/videos/nt-3
+
+### Get video - aa-1
+GET http://localhost:9090/api/videos/aa-1
+
+### Get video - aa-2
+GET http://localhost:9090/api/videos/aa-2
+
+### Get video - it-1
+GET http://localhost:9090/api/videos/it-1
+
+### Get video - it-2
+GET http://localhost:9090/api/videos/it-2
+
+### Get video - rd-1
+GET http://localhost:9090/api/videos/rd-1
+
+### Get video - rd-2
+GET http://localhost:9090/api/videos/rd-2
+
+### Get video - sd-1
+GET http://localhost:9090/api/videos/sd-1
+
+### Create video
+POST http://localhost:9090/api/videos
+Content-Type: application/json
+
+{
+  "id": "sb-5",
+  "title_id": "shadow-blade",
+  "name": "O Retorno das Sombras",
+  "episode_number": 5,
+  "duration": 1380,
+  "description": "Hiroshi enfrenta seu maior desafio.",
+  "video_url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+}
+
+### Update video
+PUT http://localhost:9090/api/videos/sb-5
+Content-Type: application/json
+
+{
+  "name": "O Retorno das Sombras — Parte Final",
+  "duration": 1500
+}
+
+### Delete video
+DELETE http://localhost:9090/api/videos/sb-5
+
+
+
+
+### Adicionando novo anime
+
+### Delete title
+DELETE http://localhost:9090/api/titles/new-title
+
+### Create title
+POST http://localhost:9090/api/titles
+Content-Type: application/json
+
+{
+
+    "name": "Beck: Mongolian Chop Squad",
+    "description": "Beck: Mongolian Chop Squad é uma série de anime adaptada do mangá de mesmo nome, criado por Harold Sakuishi . A série possui 26 episódios.",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0TWvXN7MwhWL4C69QqP3qLsffg4wEQ88toredrxMTpXzQw3pF38dzdVaffavZXJx3nFOS69bpLYvG8g6pZ10RIGtMHJkeaYTOiKY2gyeVwi69NSU&s=10&ec=121643244",
+    "hero": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0TWvXN7MwhWL4C69QqP3qLsffg4wEQ88toredrxMTpXzQw3pF38dzdVaffavZXJx3nFOS69bpLYvG8g6pZ10RIGtMHJkeaYTOiKY2gyeVwi69NSU&s=10&ec=121643244",
+    "release_date": "2004-10-07",
+    "active": true,
+    "type": "anime",
+    "categories": ["anime"]
+}
+
+### Create video
+POST http://localhost:9090/api/videos
+Content-Type: application/json
+
+{
+    "title_id": "3fccc8d1-5679-44ca-a181-0c537c70781b",
+    "name": "The View at 14",
+    "episode_number": 1,
+    "duration": 1463,
+    "description": "Koyuki Tanaka está num beco sem saída. Aos quatorze anos, já perdeu a paixão pela vida. Mas um encontro fortuito com um jovem músico chamado Ryusuke está prestes a abrir um novo caminho à sua frente.",
+    "video_url": "https://nsrv.classotaku.app/file/classgg/2372/1.mp4"
+}
+
+
+### Create category
+POST http://localhost:9090/api/categories
+Content-Type: application/json
+
+{
+    "slug": "anime",
+    "name": "Anime"
+}

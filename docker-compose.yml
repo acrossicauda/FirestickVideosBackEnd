@@ -1,0 +1,58 @@
+services:
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: firestick_backend
+    volumes:
+      - .:/var/www/app
+    networks:
+      - firestick_network
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: "mysql://symfony:symfony@db:3306/firestick_db?serverVersion=8.0&charset=utf8mb4"
+
+  nginx:
+    image: nginx:alpine
+    container_name: firestick_nginx
+    ports:
+      - "9090:80"
+    volumes:
+      - ./Backend:/var/www/app
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - firestick_network
+    depends_on:
+      - php
+
+  db:
+    image: mysql:8.0
+    container_name: firestick_db
+    ports:
+      - "3326:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: firestick_db
+      MYSQL_USER: symfony
+      MYSQL_PASSWORD: symfony
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - firestick_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-usymfony", "-psymfony"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  firestick_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.99.0.0/24
+
+volumes:
+  db_data:
